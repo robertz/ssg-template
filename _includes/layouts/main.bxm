@@ -1,0 +1,58 @@
+<!---
+ogImage: /assets/img/og-default.svg
+--->
+<bx:output>
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>#len( prc.title ) ? prc.title & " · " & config.site.title : config.site.title & " · " & config.site.tagline#</title>
+	<meta name="description" content="#xmlFormat( len( prc.description ) ? prc.description : config.site.description )#">
+	<meta name="author" content="#xmlFormat( config.site.author )#">
+	<link rel="canonical" href="#prc.absoluteUrl#">
+	<meta property="og:site_name" content="#xmlFormat( config.site.title )#">
+	<meta property="og:title" content="#xmlFormat( len( prc.title ) ? prc.title : config.site.title )#">
+	<meta property="og:url" content="#prc.absoluteUrl#">
+	<meta property="og:image" content="#absUrl( prc.ogImage )#">
+	<meta property="og:type" content="#prc.type == 'post' ? 'article' : 'website'#">
+	<link rel="alternate" type="application/atom+xml" title="#xmlFormat( config.site.title )#" href="#relUrl( '/feed.xml' )#">
+	<link rel="icon" type="image/svg+xml" href="#relUrl( '/assets/img/favicon.svg' )#">
+	<link rel="stylesheet" href="#relUrl( '/assets/css/site.css' )#">
+</head>
+<body class="#prc.bodyClass ?: ''#">
+	<a class="skip" href="##main">Skip to content</a>
+	<header class="site-header">
+		<div class="wrap header-inner">
+			<a class="brand" href="#relUrl( '/' )#">
+				<img src="#relUrl( '/assets/img/favicon.svg' )#" alt="" width="32" height="32">
+				<span>#config.site.title#</span>
+			</a>
+			<nav class="site-nav" aria-label="Main">
+				<bx:loop array="#collections.global.nav.main#" item="link">
+					<a href="#relUrl( link.href )#"<bx:if isActive( link.href, prc.permalink )> aria-current="page"</bx:if>>#link.label#</a>
+				</bx:loop>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main" class="wrap">
+		#renderedHtml#
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap footer-inner">
+			<p>
+				<strong>#config.site.title#</strong> is written by members of the #config.site.author#, a fictional club invented for this demo.<br>
+				&copy; #config.site.founded#&ndash;#year( now() )# &middot; <a href="mailto:#config.site.email#">#config.site.email#</a>
+			</p>
+			<nav aria-label="Footer">
+				<bx:loop array="#collections.global.nav.footer#" item="link">
+					<a href="#relUrl( link.href )#">#link.label#</a>
+				</bx:loop>
+			</nav>
+		</div>
+	</footer>
+</body>
+</html>
+</bx:output>

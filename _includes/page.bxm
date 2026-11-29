@@ -1,0 +1,14 @@
+<!---
+bodyClass: is-page
+--->
+<bx:output>
+<div class="with-sidebar">
+	<article class="page prose">
+		<bx:if len( prc.title ) && !( prc.hideTitle ?: false )>
+			<h1>#prc.title#</h1>
+		</bx:if>
+		#prc.content#
+	</article>
+	<bx:include template="partials/sidebar.bxm" />
+</div>
+</bx:output>

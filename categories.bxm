@@ -1,0 +1,18 @@
+<!---
+view: wide
+permalink: /categories/{{category}}/
+pagination:
+  alias: category
+  data: collections.taxonomies.categories.terms
+--->
+<bx:set inCategory = collections.taxonomies.categories.byTerm[ slugify( prc.category ) ] />
+<bx:set prc.title = prc.category />
+<bx:set prc.description = "#inCategory.len()# post#inCategory.len() == 1 ? '' : 's'# filed under #prc.category#." />
+<bx:output>
+<div class="card-list">
+	<bx:loop array="#inCategory#" item="post">
+		<bx:include template="_includes/partials/post-card.bxm" />
+	</bx:loop>
+</div>
+<p><a href="#relUrl( '/categories/' )#">&larr; All topics</a></p>
+</bx:output>

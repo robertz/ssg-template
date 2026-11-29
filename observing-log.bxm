@@ -1,0 +1,31 @@
+<!---
+title: Observing log
+description: The club's shared logbook, one row per memorable night.
+view: wide
+--->
+<bx:script>
+	logRows = duplicate( collections.global.observations ).reverse();
+</bx:script>
+<bx:output>
+<div class="table-wrap">
+<table class="log">
+	<thead>
+		<tr><th>Date</th><th>Observer</th><th>Target</th><th>Instrument</th><th>Seeing</th><th>Notes</th></tr>
+	</thead>
+	<tbody>
+		<bx:loop array="#logRows#" item="row">
+			<bx:set observer = authorOf( row.observer ) />
+			<tr>
+				<td><time datetime="#row.date#">#formatDate( row.date )#</time></td>
+				<td><a href="#authorUrl( observer.id )#">#observer.name#</a></td>
+				<td>#row.target#</td>
+				<td>#row.instrument#</td>
+				<td><span class="seeing" title="#row.seeing# out of 5">#repeatString( "&##9733;", val( row.seeing ) )##repeatString( "&##9734;", 5 - val( row.seeing ) )#</span></td>
+				<td>#row.notes#</td>
+			</tr>
+		</bx:loop>
+	</tbody>
+</table>
+</div>
+<p class="note">Rows come from <code>_data/observations.csv</code>. Seeing is rated 1 (boiling) to 5 (rock steady).</p>
+</bx:output>

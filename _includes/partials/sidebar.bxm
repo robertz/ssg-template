@@ -1,0 +1,45 @@
+<bx:set sidebarEvents = upcomingEvents() />
+<bx:output>
+<aside class="sidebar">
+	<section class="card">
+		<h2>About the club</h2>
+		<p>#config.site.description#</p>
+		<p><a href="#relUrl( '/about/' )#">Meet the club &rarr;</a></p>
+	</section>
+
+	<bx:if sidebarEvents.len()>
+		<section class="card">
+			<h2>Next up</h2>
+			<p class="event-mini">
+				<time datetime="#isoDate( sidebarEvents[ 1 ].date )#">#formatDate( sidebarEvents[ 1 ].date, "EEE, MMM d" )#</time>
+				<strong>#sidebarEvents[ 1 ].title#</strong>
+				<span>#sidebarEvents[ 1 ].where#</span>
+			</p>
+			<p><a href="#relUrl( '/events/' )#">All events &rarr;</a></p>
+		</section>
+	</bx:if>
+
+	<section class="card">
+		<h2>Topics</h2>
+		<ul class="plain">
+			<bx:loop array="#collections.taxonomies.categories.terms#" item="cat">
+				<li><a href="#categoryUrl( cat )#">#cat#</a> <span class="count">#collections.taxonomies.categories.byTerm[ slugify( cat ) ].len()#</span></li>
+			</bx:loop>
+		</ul>
+	</section>
+
+	<section class="card">
+		<h2>Tags</h2>
+		<p class="tags">
+			<bx:loop array="#collections.tags#" item="tag">
+				<a class="tag" href="#tagUrl( tag )#">#tag#</a>
+			</bx:loop>
+		</p>
+	</section>
+
+	<section class="card">
+		<h2>Subscribe</h2>
+		<p>New posts land in the <a href="#relUrl( '/feed.xml' )#">Atom feed</a> first.</p>
+	</section>
+</aside>
+</bx:output>

@@ -1,0 +1,40 @@
+<!---
+layout: none
+permalink: /feed.xml
+excludeFromCollections: true
+--->
+<!--- In collections, a .bxm document's content is its template source, not its output, so only Markdown posts get full content. --->
+<bx:script>
+	atomDate = ( required date value ) => dateTimeFormat( value, "yyyy-MM-dd'T'HH:mm:ssXXX" );
+	entries  = ( collections.post ?: [] ).filter( ( post ) => post.fileExt == "html" );
+</bx:script>
+<bx:output>
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title>#xmlFormat( config.site.title )#</title>
+	<subtitle>#xmlFormat( config.site.tagline )#</subtitle>
+	<link href="#xmlFormat( prc.absoluteUrl )#" rel="self" type="application/atom+xml"/>
+	<link href="#xmlFormat( absUrl( '/' ) )#" rel="alternate" type="text/html"/>
+	<id>#xmlFormat( absUrl( '/' ) )#</id>
+	<updated>#atomDate( entries.len() ? entries[ 1 ].date : now() )#</updated>
+	<author>
+		<name>#xmlFormat( config.site.author )#</name>
+	</author>
+	<bx:loop array="#entries#" item="post">
+	<entry>
+		<title>#xmlFormat( post.title )#</title>
+		<link href="#xmlFormat( post.absoluteUrl )#" rel="alternate" type="text/html"/>
+		<id>#xmlFormat( post.absoluteUrl )#</id>
+		<updated>#atomDate( post.date )#</updated>
+		<author><name>#xmlFormat( authorOf( post.author ?: "" ).name )#</name></author>
+		<bx:loop array="#asList( post.categories ?: '' )#" item="cat">
+		<category term="#xmlFormat( cat )#"/>
+		</bx:loop>
+		<summary type="html">#xmlFormat( post.excerpt )#</summary>
+		<bx:if post.inFile.endsWith( ".md" )>
+		<content type="html">#xmlFormat( post.content )#</content>
+		</bx:if>
+	</entry>
+	</bx:loop>
+</feed>
+</bx:output>

@@ -1,0 +1,18 @@
+<!---
+view: wide
+permalink: /tags/{{tag}}/
+pagination:
+  alias: tag
+  data: collections.tags
+--->
+<bx:set tagged = collections.byTag[ slugify( prc.tag ) ] />
+<bx:set prc.title = "Tagged “#prc.tag#”" />
+<bx:set prc.description = "#tagged.len()# post#tagged.len() == 1 ? '' : 's'# tagged #prc.tag#." />
+<bx:output>
+<div class="card-list">
+	<bx:loop array="#tagged#" item="post">
+		<bx:include template="_includes/partials/post-card.bxm" />
+	</bx:loop>
+</div>
+<p><a href="#relUrl( '/tags/' )#">&larr; All tags</a></p>
+</bx:output>

@@ -1,0 +1,8 @@
+[
+	{ "label": "Blog", "href": "/blog/" },
+	{ "label": "Archive", "href": "/archive/" },
+	{ "label": "Topics", "href": "/categories/" },
+	{ "label": "Events", "href": "/events/" },
+	{ "label": "Observing log", "href": "/observing-log/" },
+	{ "label": "About", "href": "/about/" }
+]

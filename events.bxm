@@ -1,0 +1,43 @@
+<!---
+title: Events
+description: Dark-sky nights, workshops and outreach. Everything is free and beginners are always welcome.
+view: wide
+--->
+<bx:script>
+	today    = dateFormat( now(), "yyyy-MM-dd" );
+	allEvents = collections.global.events;
+	upcoming = allEvents.filter( ( event ) => isoDate( event.date ) >= today );
+	past     = allEvents.filter( ( event ) => isoDate( event.date ) < today );
+</bx:script>
+<bx:output>
+<bx:if upcoming.len()>
+	<ol class="event-list">
+		<bx:loop array="#upcoming#" item="event">
+			<li class="card">
+				<div class="event-date">
+					<span class="month">#formatDate( event.date, "MMM" )#</span>
+					<span class="day">#formatDate( event.date, "d" )#</span>
+				</div>
+				<div>
+					<h2>#event.title#</h2>
+					<p class="meta">#formatDate( event.date, "EEEE, MMMM d, yyyy" )# &middot; #event.where#</p>
+					<p>#event.details#</p>
+				</div>
+			</li>
+		</bx:loop>
+	</ol>
+<bx:else>
+	<p>Nothing scheduled right now. Check back after the next club meeting.</p>
+</bx:if>
+
+<bx:if past.len()>
+	<h2 class="section-title">Recently</h2>
+	<ul class="plain">
+		<bx:loop array="#past#" item="event">
+			<li>#formatDate( event.date )#: #event.title#</li>
+		</bx:loop>
+	</ul>
+</bx:if>
+
+<p class="note">This list is read from <code>_data/events.yml</code>. Past events drop off on the next build.</p>
+</bx:output>

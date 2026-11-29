@@ -1,0 +1,27 @@
+<!---
+view: wide
+permalink: /authors/{{author}}/
+pagination:
+  alias: author
+  data: collections.global.authors
+--->
+<!--- Paging a struct with size 1: prc.author is the key, and that key's struct (name, bio, ...) is merged into prc. --->
+<bx:set written = postsBy( prc.author ) />
+<bx:set prc.title = prc.name />
+<bx:set prc.description = prc.role />
+<bx:output>
+<section class="author-box big">
+	<img class="avatar xl" src="#relUrl( prc.avatar )#" alt="" width="96" height="96">
+	<div>
+		<p>#prc.bio#</p>
+		<p class="meta">Usually behind: #prc.scope#</p>
+	</div>
+</section>
+
+<h2 class="section-title">#written.len()# post#written.len() == 1 ? '' : 's'# by #prc.name#</h2>
+<div class="card-list">
+	<bx:loop array="#written#" item="post">
+		<bx:include template="_includes/partials/post-card.bxm" />
+	</bx:loop>
+</div>
+</bx:output>

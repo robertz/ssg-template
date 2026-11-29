@@ -1,0 +1,31 @@
+<!---
+title: Archive
+description: Every post, grouped by year and month.
+view: wide
+--->
+<bx:script>
+	byYear = [:];
+	for ( post in collections.post ?: [] ) {
+		yearKey = dateFormat( post.date, "yyyy" );
+		if ( !byYear.keyExists( yearKey ) ) {
+			byYear[ yearKey ] = [];
+		}
+		byYear[ yearKey ].append( post );
+	}
+</bx:script>
+<bx:output>
+<bx:loop collection="#byYear#" item="yearKey">
+	<section class="archive-year">
+		<h2>#yearKey# <span class="count">#byYear[ yearKey ].len()# posts</span></h2>
+		<ol class="archive-list">
+			<bx:loop array="#byYear[ yearKey ]#" item="post">
+				<li>
+					<time datetime="#isoDate( post.date )#">#formatDate( post.date, "MMM d" )#</time>
+					<a href="#post.permalink#">#post.title#</a>
+					<span class="archive-cats">#asList( post.categories ?: "" ).toList( ", " )#</span>
+				</li>
+			</bx:loop>
+		</ol>
+	</section>
+</bx:loop>
+</bx:output>

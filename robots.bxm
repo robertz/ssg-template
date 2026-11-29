@@ -1,0 +1,12 @@
+<!---
+layout: none
+permalink: /robots.txt
+fileExt: txt
+excludeFromCollections: true
+--->
+<bx:output>
+User-agent: *
+Allow: /
+
+Sitemap: #absUrl( '/sitemap.xml' )#
+</bx:output>

@@ -1,0 +1,24 @@
+<bx:set pager = prc.paginationInfo />
+<bx:output>
+<bx:if pager.totalPages GT 1>
+<nav class="pager" aria-label="Pagination">
+	<bx:if len( pager.href.previous )>
+		<a href="#pager.href.previous#" rel="prev">&larr; Newer</a>
+	<bx:else>
+		<span class="disabled">&larr; Newer</span>
+	</bx:if>
+	<bx:loop array="#pager.pages#" item="pagerPage">
+		<bx:if pagerPage.current>
+			<span aria-current="page">#pagerPage.number#</span>
+		<bx:else>
+			<a href="#pagerPage.href#">#pagerPage.number#</a>
+		</bx:if>
+	</bx:loop>
+	<bx:if len( pager.href.next )>
+		<a href="#pager.href.next#" rel="next">Older &rarr;</a>
+	<bx:else>
+		<span class="disabled">Older &rarr;</span>
+	</bx:if>
+</nav>
+</bx:if>
+</bx:output>

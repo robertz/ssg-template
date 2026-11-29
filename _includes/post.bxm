@@ -1,0 +1,80 @@
+<!---
+bodyClass: is-post
+--->
+<bx:set author = authorOf( prc.author ?: "" ) />
+<bx:set related = relatedPosts( prc ) />
+<bx:output>
+<div class="with-sidebar">
+	<article class="post">
+		<header class="post-head">
+			<p class="kicker">
+				<bx:loop array="#asList( prc.categories ?: '' )#" item="cat">
+					<a href="#categoryUrl( cat )#">#cat#</a>
+				</bx:loop>
+			</p>
+			<h1>#prc.title#</h1>
+			<bx:if len( prc.description )><p class="lede">#prc.description#</p></bx:if>
+			<div class="byline">
+				<img class="avatar" src="#relUrl( author.avatar )#" alt="" width="40" height="40">
+				<div>
+					<a href="#authorUrl( author.id )#">#author.name#</a><br>
+					<time datetime="#isoDate( prc.date )#">#formatDate( prc.date )#</time> &middot; #readingTime( prc.content )#
+				</div>
+			</div>
+		</header>
+
+		<bx:if len( prc.cover ?: "" )>
+			<figure class="cover">
+				<img src="#relUrl( prc.cover )#" alt="#xmlFormat( prc.coverAlt ?: '' )#">
+			</figure>
+		</bx:if>
+
+		<div class="prose">
+			#prc.content#
+		</div>
+
+		<footer class="post-foot">
+			<bx:if asList( prc.tags ?: "" ).len()>
+				<p class="tags">
+					<bx:loop array="#asList( prc.tags ?: '' )#" item="tag">
+						<a class="tag" href="#tagUrl( tag )#">#tag#</a>
+					</bx:loop>
+				</p>
+			</bx:if>
+
+			<bx:if len( author.bio )>
+				<aside class="author-box">
+					<img class="avatar lg" src="#relUrl( author.avatar )#" alt="" width="64" height="64">
+					<div>
+						<p class="author-name"><a href="#authorUrl( author.id )#">#author.name#</a> <span>#author.role#</span></p>
+						<p>#author.bio#</p>
+					</div>
+				</aside>
+			</bx:if>
+
+			<nav class="prev-next" aria-label="More posts">
+				<bx:if !prc.previous.isEmpty()>
+					<a class="prev" href="#prc.previous.permalink#"><small>&larr; Older</small>#prc.previous.title#</a>
+				<bx:else>
+					<span></span>
+				</bx:if>
+				<bx:if !prc.next.isEmpty()>
+					<a class="next" href="#prc.next.permalink#"><small>Newer &rarr;</small>#prc.next.title#</a>
+				</bx:if>
+			</nav>
+
+			<bx:if related.len()>
+				<section class="related">
+					<h2>Related posts</h2>
+					<ul>
+						<bx:loop array="#related#" item="post">
+							<li><a href="#post.permalink#">#post.title#</a> <time datetime="#isoDate( post.date )#">#formatDate( post.date )#</time></li>
+						</bx:loop>
+					</ul>
+				</section>
+			</bx:if>
+		</footer>
+	</article>
+	<bx:include template="partials/sidebar.bxm" />
+</div>
+</bx:output>

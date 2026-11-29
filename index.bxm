@@ -1,0 +1,58 @@
+<!---
+view: wide
+bodyClass: is-home
+--->
+<bx:script>
+	posts    = collections.post ?: [];
+	featured = posts.len() ? posts[ 1 ] : {};
+	recent   = posts.len() > 1 ? posts.slice( 2, min( config.site.postsOnHome - 1, posts.len() - 1 ) ) : [];
+	events   = upcomingEvents();
+	nights   = collections.global.observations.len();
+</bx:script>
+<bx:output>
+<section class="hero">
+	<p class="kicker">Est. #config.site.founded# &middot; #posts.len()# posts &middot; #nights# logged nights</p>
+	<h1>#config.site.tagline#</h1>
+	<p class="lede">#config.site.description#</p>
+	<p class="hero-actions">
+		<a class="button" href="#relUrl( '/blog/' )#">Read the blog</a>
+		<a class="button ghost" href="#relUrl( '/events/' )#">Come observe with us</a>
+	</p>
+</section>
+
+<bx:if !featured.isEmpty()>
+	<section class="featured">
+		<h2 class="section-title">Latest from the eyepiece</h2>
+		<bx:set post = featured />
+		<bx:include template="_includes/partials/post-card.bxm" />
+	</section>
+</bx:if>
+
+<div class="home-grid">
+	<section>
+		<h2 class="section-title">Recent posts</h2>
+		<bx:loop array="#recent#" item="post">
+			<bx:include template="_includes/partials/post-card.bxm" />
+		</bx:loop>
+		<p><a class="more" href="#relUrl( '/blog/page/2/' )#">Older posts &rarr;</a></p>
+	</section>
+
+	<aside>
+		<h2 class="section-title">Upcoming events</h2>
+		<bx:loop array="#events#" item="event" endrow="3">
+			<div class="event-mini card">
+				<time datetime="#isoDate( event.date )#">#formatDate( event.date, "EEE, MMM d" )#</time>
+				<strong>#event.title#</strong>
+				<span>#event.where#</span>
+			</div>
+		</bx:loop>
+
+		<h2 class="section-title">Browse by topic</h2>
+		<ul class="topic-list">
+			<bx:loop array="#collections.taxonomies.categories.terms#" item="cat">
+				<li><a href="#categoryUrl( cat )#">#cat# <span class="count">#collections.taxonomies.categories.byTerm[ slugify( cat ) ].len()#</span></a></li>
+			</bx:loop>
+		</ul>
+	</aside>
+</div>
+</bx:output>

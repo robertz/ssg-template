@@ -1,0 +1,4 @@
+# Front matter for every document in posts/ and below. A post's own front matter wins.
+type: post
+author: mara
+categories: Club News

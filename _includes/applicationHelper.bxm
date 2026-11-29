@@ -1,0 +1,81 @@
+<bx:script>
+	/**
+	 * Every function here can be called from any page, view, layout or partial.
+	 * `collections`, `config`, `relUrl()` and `absUrl()` are available inside them too.
+	 */
+
+	function asList( any value = "" ){
+		if ( isNull( value ) ) {
+			return [];
+		}
+		if ( isArray( value ) ) {
+			return value;
+		}
+		return len( trim( value ) ) ? [ value ] : [];
+	}
+
+	function asDate( required any value ){
+		return isDate( value ) ? value : parseDateTime( value );
+	}
+
+	function formatDate( required any value, string mask = "MMM d, yyyy" ){
+		return dateFormat( asDate( value ), mask );
+	}
+
+	function isoDate( required any value ){
+		return dateFormat( asDate( value ), "yyyy-MM-dd" );
+	}
+
+	function readingTime( required string html ){
+		var text  = reReplace( html, "<[^>]+>", " ", "all" );
+		var words = reReplace( trim( text ), "\s+", " ", "all" ).listLen( " " );
+		var mins  = max( 1, ceiling( words / 220 ) );
+		return mins & " min read";
+	}
+
+	function tagUrl( required string tag ){
+		return relUrl( "/tags/" & slugify( tag ) & "/" );
+	}
+
+	function categoryUrl( required string category ){
+		return relUrl( "/categories/" & slugify( category ) & "/" );
+	}
+
+	function authorUrl( required string id ){
+		return relUrl( "/authors/" & slugify( id ) & "/" );
+	}
+
+	function authorOf( string id = "" ){
+		var authors = collections.global.authors ?: {};
+		if ( authors.keyExists( id ) ) {
+			return duplicate( authors[ id ] ).append( { "id" : id } );
+		}
+		return { "id" : id, "name" : len( id ) ? id : config.site.author, "avatar" : "/assets/img/avatar-club.svg", "role" : "", "bio" : "" };
+	}
+
+	function postsBy( required string id ){
+		return ( collections.post ?: [] ).filter( ( post ) => ( post.author ?: "" ) == id );
+	}
+
+	function relatedPosts( required struct current, numeric limit = 3 ){
+		var mine    = asList( current.categories ?: "" );
+		var related = ( collections.post ?: [] ).filter( ( post ) => {
+			if ( post.permalink == current.permalink ) {
+				return false;
+			}
+			return asList( post.categories ?: "" ).some( ( cat ) => mine.findNoCase( cat ) > 0 );
+		} );
+		return related.len() > limit ? related.slice( 1, limit ) : related;
+	}
+
+	function upcomingEvents(){
+		var today = dateFormat( now(), "yyyy-MM-dd" );
+		return ( collections.global.events ?: [] ).filter( ( event ) => isoDate( event.date ) >= today );
+	}
+
+	function isActive( required string href, required string current ){
+		var target = relUrl( href );
+		return target != relUrl( "/" ) && current.startsWith( target );
+	}
+
+</bx:script>

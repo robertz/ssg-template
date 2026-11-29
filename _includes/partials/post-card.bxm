@@ -1,0 +1,19 @@
+<!--- Expects a `post` variable from the including loop. --->
+<bx:set cardAuthor = authorOf( post.author ?: "" ) />
+<bx:output>
+<article class="post-card">
+	<p class="kicker">
+		<bx:loop array="#asList( post.categories ?: '' )#" item="cardCat">
+			<a href="#categoryUrl( cardCat )#">#cardCat#</a>
+		</bx:loop>
+	</p>
+	<h2><a href="#post.permalink#">#post.title#</a></h2>
+	<p class="meta">
+		<time datetime="#isoDate( post.date )#">#formatDate( post.date )#</time>
+		&middot; <a href="#authorUrl( cardAuthor.id )#">#cardAuthor.name#</a>
+		<bx:if post.inFile.endsWith( ".md" )>&middot; #readingTime( post.content )#</bx:if>
+	</p>
+	<div class="excerpt">#post.excerpt#</div>
+	<a class="more" href="#post.permalink#">Read the post &rarr;</a>
+</article>
+</bx:output>

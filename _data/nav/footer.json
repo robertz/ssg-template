@@ -1,0 +1,6 @@
+[
+	{ "label": "Tags", "href": "/tags/" },
+	{ "label": "Code of conduct", "href": "/about/code-of-conduct/" },
+	{ "label": "Atom feed", "href": "/feed.xml" },
+	{ "label": "Sitemap", "href": "/sitemap.xml" }
+]

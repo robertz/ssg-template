@@ -1,0 +1,20 @@
+# Keyed by author id. Posts set `author: <id>`; authors.bxm makes one page per key
+# and merges each entry into that page's prc.
+mara:
+  name: Mara Okonkwo
+  role: Club president, visual observer
+  avatar: /assets/img/avatar-mara.svg
+  scope: 10-inch Dobsonian
+  bio: Mara has logged all 110 Messier objects twice and refuses to own a GoTo mount on principle. She runs the monthly dark-sky nights and the beginner loaner program.
+teo:
+  name: Teo Lindqvist
+  role: Astrophotographer, resident tinkerer
+  avatar: /assets/img/avatar-teo.svg
+  scope: 80 mm refractor on a tracking mount
+  bio: Teo builds most of the club's gadgets out of spare parts and stubbornness. If something has a dew heater on it, Teo probably soldered it.
+priya:
+  name: Priya Raman
+  role: Outreach lead, lunar and planetary
+  avatar: /assets/img/avatar-priya.svg
+  scope: 6-inch Maksutov
+  bio: Priya organises school visits and the sidewalk-astronomy table at the farmers' market. Her sketches of the Moon hang in the clubhouse.

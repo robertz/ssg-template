@@ -1,0 +1,21 @@
+<!---
+title: Blog
+description: Everything the club has written, newest first.
+view: wide
+permalink: /blog/
+pagination:
+  data: collections.post
+  size: 4
+  alias: posts
+--->
+<bx:if prc.paginationInfo.pageNumber GT 1>
+	<bx:set prc.title = "Blog, page #prc.paginationInfo.pageNumber# of #prc.paginationInfo.totalPages#" />
+</bx:if>
+<bx:output>
+<div class="card-list">
+	<bx:loop array="#prc.posts#" item="post">
+		<bx:include template="_includes/partials/post-card.bxm" />
+	</bx:loop>
+</div>
+<bx:include template="_includes/partials/pager.bxm" />
+</bx:output>

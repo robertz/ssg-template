@@ -1,0 +1,62 @@
+<!---
+title: Our first sky-quality survey
+description: Five sites, one sky-quality meter, and a table that writes itself from a CSV file.
+date: 2026-11-04
+author: teo
+categories:
+- Club News
+- Guides
+tags:
+- light pollution
+- dark skies
+- data
+excerpt: "<p>We took a sky-quality meter to five sites around town. This post is a BoxLang template: the table and the averages below are built from <code>_data/sky-quality.csv</code> at build time.</p>"
+--->
+<bx:script>
+	readings = collections.global[ "sky-quality" ];
+	sorted   = duplicate( readings ).sort( ( a, b ) => sgn( val( b.reading ) - val( a.reading ) ) );
+	darkest  = sorted[ 1 ];
+	average  = readings.reduce( ( total, row ) => total + val( row.reading ), 0 ) / readings.len();
+</bx:script>
+<bx:output>
+<p>
+	A sky-quality meter (SQM) points straight up and measures how bright the sky is in
+	<em>magnitudes per square arcsecond</em>. Higher numbers mean darker skies: 22 is about as dark as Earth gets,
+	and anything below 19 means the Milky Way is gone.
+</p>
+
+<p>
+	Over three moonless nights in October we took readings at #readings.len()# sites, from the town square out to
+	Juniper Flats. The darkest was <strong>#darkest.site#</strong> at <strong>#darkest.reading#</strong>,
+	and the average across all sites was <strong>#numberFormat( average, "0.0" )#</strong>.
+</p>
+
+<table>
+	<thead>
+		<tr><th>Site</th><th>Distance from town</th><th>SQM reading</th><th>Bortle class</th></tr>
+	</thead>
+	<tbody>
+		<bx:loop array="#sorted#" item="row">
+			<tr>
+				<td>#row.site#</td>
+				<td>#row.distance_km# km</td>
+				<td>
+					<span class="meter" style="--level: #numberFormat( ( val( row.reading ) - 17 ) / 5 * 100, '0' )#%"></span>
+					#row.reading#
+				</td>
+				<td>#row.bortle#</td>
+			</tr>
+		</bx:loop>
+	</tbody>
+</table>
+
+<h2>What it means</h2>
+<p>
+	The gap between #sorted[ sorted.len() ].site# and #darkest.site# is #numberFormat( val( darkest.reading ) - val( sorted[ sorted.len() ].reading ), "0.0" )#
+	magnitudes. Because the scale is logarithmic, that makes the sky over the square roughly
+	#numberFormat( 10 ^ ( 0.4 * ( val( darkest.reading ) - val( sorted[ sorted.len() ].reading ) ) ), "0" )# times brighter.
+</p>
+<p>
+	We will repeat the survey every autumn. Next year's numbers go in the same CSV file, and this page updates itself.
+</p>
+</bx:output>

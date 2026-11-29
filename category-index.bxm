@@ -1,0 +1,21 @@
+<!---
+title: Topics
+description: Posts grouped by the categories front matter key, configured as a taxonomy in ssg-config.json.
+view: wide
+permalink: /categories/
+--->
+<bx:output>
+<div class="topic-grid">
+	<bx:loop array="#collections.taxonomies.categories.terms#" item="cat">
+		<bx:set catPosts = collections.taxonomies.categories.byTerm[ slugify( cat ) ] />
+		<section class="card">
+			<h2><a href="#categoryUrl( cat )#">#cat#</a> <span class="count">#catPosts.len()#</span></h2>
+			<ul class="plain">
+				<bx:loop array="#catPosts#" item="post" endrow="3">
+					<li><a href="#post.permalink#">#post.title#</a></li>
+				</bx:loop>
+			</ul>
+		</section>
+	</bx:loop>
+</div>
+</bx:output>

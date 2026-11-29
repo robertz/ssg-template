@@ -1,0 +1,14 @@
+<!---
+bodyClass: is-wide
+--->
+<bx:output>
+<article class="page wide">
+	<bx:if len( prc.title )>
+		<header class="page-head">
+			<h1>#prc.title#</h1>
+			<bx:if len( prc.description )><p class="lede">#prc.description#</p></bx:if>
+		</header>
+	</bx:if>
+	#prc.content#
+</article>
+</bx:output>

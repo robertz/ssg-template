@@ -1,0 +1,27 @@
+{
+	"outputDir": "_site",
+	"baseUrl": "https://darksky.example.org/",
+	"site": {
+		"title": "Dark Sky Dispatch",
+		"tagline": "Field notes from the Cinder Ridge Astronomy Club",
+		"description": "Observing logs, gear notes and beginner guides from a small, stubborn astronomy club on the edge of the high desert.",
+		"author": "Cinder Ridge Astronomy Club",
+		"email": "hello@darksky.example.org",
+		"founded": 2019,
+		"postsOnHome": 5
+	},
+	"passthru": [
+		"assets"
+	],
+	"ignore": [
+		"notes"
+	],
+	"permalinks": {
+		"post": "/:year/:month/:slug/"
+	},
+	"taxonomies": [
+		"categories"
+	],
+	"minify": true,
+	"tidyHtml": false
+}

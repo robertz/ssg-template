@@ -1,0 +1,19 @@
+<!---
+title: Tags
+description: Every tag used on the blog. Bigger tags have more posts.
+view: wide
+permalink: /tags/
+--->
+<bx:script>
+	counts = collections.tags.map( ( tag ) => collections.byTag[ slugify( tag ) ].len() );
+	most   = counts.len() ? counts.max() : 1;
+</bx:script>
+<bx:output>
+<p class="tag-cloud">
+	<bx:loop from="1" to="#collections.tags.len()#" index="i">
+		<a class="tag" href="#tagUrl( collections.tags[ i ] )#" style="font-size: #numberFormat( 0.85 + 0.9 * counts[ i ] / most, '0.00' )#rem">
+			#collections.tags[ i ]# <span class="count">#counts[ i ]#</span>
+		</a>
+	</bx:loop>
+</p>
+</bx:output>
