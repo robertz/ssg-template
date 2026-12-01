@@ -10,11 +10,13 @@ Requires BoxLang 1.19+ and boxlang-ssg 1.2.0 or later (`redirectFrom`, `prc.toc`
 
 ```sh
 install-bx-module boxlang-ssg bx-yaml bx-markdown bx-jsoup
-boxlang module:ssg serve            # http://localhost:8080/, live reload
-boxlang module:ssg build            # writes _site/
-boxlang module:ssg build --drafts   # also builds the draft and the future-dated post
-boxlang module:ssg check            # builds, then reports internal links that point at nothing
+ssg serve            # http://localhost:8080/, live reload
+ssg build            # writes _site/
+ssg build --drafts   # also builds the draft and the future-dated post
+ssg check            # builds, then reports internal links that point at nothing
 ```
+
+`install-bx-module` creates the `ssg` command in `~/.boxlang/bin/`; put that folder on your `PATH`. Without it, write `boxlang module:ssg` in place of `ssg`.
 
 ## Where each feature lives
 
