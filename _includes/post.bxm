@@ -3,6 +3,7 @@ bodyClass: is-post
 --->
 <bx:set author = authorOf( prc.author ?: "" ) />
 <bx:set related = relatedPosts( prc ) />
+<bx:set contents = prc.toc.filter( ( heading ) => heading.level == 2 || heading.level == 3 ) />
 <bx:output>
 <div class="with-sidebar">
 	<article class="post">
@@ -27,6 +28,17 @@ bodyClass: is-post
 			<figure class="cover">
 				<img src="#relUrl( prc.cover )#" alt="#xmlFormat( prc.coverAlt ?: '' )#">
 			</figure>
+		</bx:if>
+
+		<bx:if contents.len() GTE 3>
+			<nav class="toc" aria-label="On this page">
+				<p class="toc-title">On this page</p>
+				<ul>
+					<bx:loop array="#contents#" item="heading">
+						<li class="toc-level-#heading.level#"><a href="###heading.id#">#heading.text#</a></li>
+					</bx:loop>
+				</ul>
+			</nav>
 		</bx:if>
 
 		<div class="prose">

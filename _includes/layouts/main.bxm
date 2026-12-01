@@ -18,7 +18,7 @@ ogImage: /assets/img/og-default.svg
 	<meta property="og:type" content="#prc.type == 'post' ? 'article' : 'website'#">
 	<link rel="alternate" type="application/atom+xml" title="#xmlFormat( config.site.title )#" href="#relUrl( '/feed.xml' )#">
 	<link rel="icon" type="image/svg+xml" href="#relUrl( '/assets/img/favicon.svg' )#">
-	<link rel="stylesheet" href="#relUrl( '/assets/css/site.css' )#">
+	<link rel="stylesheet" href="#assetUrl( '/assets/css/site.css' )#">
 </head>
 <body class="#prc.bodyClass ?: ''#">
 	<a class="skip" href="##main">Skip to content</a>

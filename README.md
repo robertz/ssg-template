@@ -1,18 +1,19 @@
 # Dark Sky Dispatch: a boxlang-ssg demo site
 
-A complete, fictional blog for the made-up Cinder Ridge Astronomy Club, built with [boxlang-ssg](https://github.com/robertz/boxlang-ssg) 1.1. It exists to show every feature of the generator in one working site. Every person, place and observation in it is invented.
+A complete, fictional blog for the made-up Cinder Ridge Astronomy Club, built with [boxlang-ssg](https://github.com/robertz/boxlang-ssg) 1.2. It exists to show every feature of the generator in one working site. Every person, place and observation in it is invented.
 
 The generator skips `README.md` at the site root, so this file is not published.
 
 ## Run it
 
-Requires BoxLang 1.19+ and boxlang-ssg 1.1.0 or later (taxonomies, permalink patterns, folder defaults, YAML/CSV data and excerpts are not in 1.0).
+Requires BoxLang 1.19+ and boxlang-ssg 1.2.0 or later (`redirectFrom`, `prc.toc`, `assetUrl()` and dates from git are not in 1.1).
 
 ```sh
 install-bx-module boxlang-ssg bx-yaml bx-markdown bx-jsoup
 boxlang module:ssg serve            # http://localhost:8080/, live reload
 boxlang module:ssg build            # writes _site/
 boxlang module:ssg build --drafts   # also builds the draft and the future-dated post
+boxlang module:ssg check            # builds, then reports internal links that point at nothing
 ```
 
 ## Where each feature lives
@@ -29,6 +30,8 @@ boxlang module:ssg build --drafts   # also builds the draft and the future-dated
 | Permalink pattern per type | `permalinks.post` in `ssg-config.json` → `/:year/:month/:slug/` |
 | Excerpts: front matter `excerpt`, `<!--more-->`, first paragraph | `choosing-your-first-telescope.md`, `messier-marathon-2026.md`, `perseids-from-the-ridge.md` |
 | Previous / next links | `_includes/post.bxm` (`prc.previous`, `prc.next`) |
+| Table of contents from `prc.toc` | "On this page" in `_includes/post.bxm`, shown on posts with three or more `##`/`###` headings |
+| Redirects from old URLs (`redirectFrom`) | `posts/how-to-read-a-star-chart.md` → `/2026/02/how-to-read-a-star-chart/` and `/guides/star-charts.html` redirect to `/2026/02/star-charts-101/` |
 | Tags, one page per tag, tag cloud | `tags.bxm` → `/tags/<tag>/`, `tag-index.bxm` → `/tags/` |
 | Custom taxonomy (`categories`) | `taxonomies` in `ssg-config.json`, `categories.bxm`, `category-index.bxm` |
 | Pagination over a collection | `blog.bxm` → `/blog/`, `/blog/page/2/`, … |
@@ -41,13 +44,15 @@ boxlang module:ssg build --drafts   # also builds the draft and the future-dated
 | Layout and view front matter filling missing keys | `ogImage` in `layouts/main.bxm`, `bodyClass` in each view (overridden by `index.bxm`) |
 | Helper functions for every template | `_includes/applicationHelper.bxm` (`formatDate`, `readingTime`, `tagUrl`, `authorOf`, `relatedPosts`, …) |
 | Custom config keys read in templates | `site` in `ssg-config.json` → `config.site.*` |
-| `baseUrl`, `relUrl()`, `absUrl()`, `prc.absoluteUrl` | canonical and Open Graph tags in the layout, `feed.xml`, `sitemap.xml`, `robots.txt` |
+| `baseUrl`, `relUrl()`, `absUrl()`, `prc.absoluteUrl` | canonical and Open Graph tags in the layout, `feed.xml`, `sitemap.xml`, `robots.txt`, `llms.txt` |
+| `assetUrl()`: a content hash on the stylesheet URL | `_includes/layouts/main.bxm` → `/assets/css/site.css?v=…` |
 | Nested folder `index` page | `about/index.md` → `/about/` |
 | Atom feed with authors, categories and full content | `feed.bxm` → `/feed.xml` |
-| Sitemap | `sitemap.bxm` → `/sitemap.xml` |
+| Sitemap, with `lastmod` from git history (`prc.lastModified`) | `sitemap.bxm` → `/sitemap.xml` |
+| Page list for AI agents | `llms.bxm` → `/llms.txt` |
 | Non-HTML output with `fileExt` | `robots.bxm` → `/robots.txt` |
-| `layout: none` | `feed.bxm`, `sitemap.bxm`, `robots.bxm` |
-| `excludeFromCollections` | the feed, sitemap, robots and `404.md` |
+| `layout: none` | `feed.bxm`, `sitemap.bxm`, `robots.bxm`, `llms.bxm` |
+| `excludeFromCollections` | the feed, sitemap, robots, llms and `404.md` |
 | Custom 404 page | `404.md` → `/404.html` |
 | `passthru` | `assets/` is copied as-is |
 | `ignore` | `notes/` is never built |
@@ -58,4 +63,5 @@ boxlang module:ssg build --drafts   # also builds the draft and the future-dated
 - `baseUrl` is set to `https://darksky.example.org/` so the feed and sitemap get absolute links. Change it before you publish. `serve` ignores it and previews at the root.
 - Links written by hand inside Markdown (for example in `about/index.md`) cannot call `relUrl()`, so they assume the site is served from the root of its host. Templates use `relUrl()` throughout.
 - In `collections`, the `content` of a `.bxm` document is its template source, not its rendered output. So the feed only includes full content for Markdown posts, and post cards only show a reading time for them.
+- `prc.lastModified` (the sitemap's `lastmod`) comes from each file's last commit, so it is right on a build server. A shallow clone has no history: the build warns and falls back to file modified times. Check out with full history (`fetch-depth: 0` with `actions/checkout`), or set `"gitDates": false`. Files you have changed but not committed keep their modified time.
 - The events list compares dates with the build date. Events in the past drop off on the next build.

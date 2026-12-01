@@ -1,6 +1,9 @@
 ---
 title: How to read a star chart in five minutes
 slug: star-charts-101
+redirectFrom:
+- /2026/02/how-to-read-a-star-chart/
+- /guides/star-charts.html
 description: Right ascension, declination and why the map is "backwards".
 date: 2026-02-19
 author: mara

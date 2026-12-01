@@ -12,7 +12,7 @@ excludeFromCollections: true
 	<bx:loop array="#pages#" item="page">
 	<url>
 		<loc>#xmlFormat( page.absoluteUrl )#</loc>
-		<lastmod>#dateTimeFormat( page.date, "yyyy-MM-dd" )#</lastmod>
+		<lastmod>#left( page.lastModified, 10 )#</lastmod>
 	</url>
 	</bx:loop>
 </urlset>
